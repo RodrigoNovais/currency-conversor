@@ -103,12 +103,12 @@ Ao desenvolver este projeto, você praticará os seguintes conceitos de programa
 
 ## Tarefas
 Use este checklist para ajudar a organizar a sua entrega
-- [ ] Criar um diretório para o projeto e, dentro dele, o arquivo `main.go`
-- [ ] No `main.go`, declarar o `package main` e a função `func main()`
-- [ ] Adicionar a estrutura de dados `map` ou importar arquivo JSON com as taxas de conversão
+- [x] Criar um diretório para o projeto e, dentro dele, o arquivo `main.go`
+- [x] No `main.go`, declarar o `package main` e a função `func main()`
+- [x] Adicionar a estrutura de dados `map` ou importar arquivo JSON com as taxas de conversão
 - [ ] Implementar a leitura dos argumentos passados pela linha de comando
 - [ ] Converter o argumento de valor (`string`) para um número (`float64`)
-- [ ] Realizar o cálculo de conversão multiplicando o valor pela taxa encontrada
+- [x] Realizar o cálculo de conversão multiplicando o valor pela taxa encontrada
 - [ ] Imprimir o resultado final no console. formatado com suas cadas decimais
 - [ ] Compilar o código, gerando um executável chamado `convert`
 - [ ] Testar a aplicação com exemplos válidos (ex.: `./convert 10 USD`)
