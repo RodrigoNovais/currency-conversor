@@ -5,6 +5,7 @@ import (
 	"errors"
 	"fmt"
 	"os"
+	"strconv"
 	"strings"
 )
 
@@ -14,6 +15,12 @@ var (
 	ErrCurrencyNotFound = errors.New("currency not found")
 	ErrUnmarshall       = errors.New("failed to unmarshal exchange rates data")
 	ErrReadFile         = errors.New("failed to read exchange rates file")
+
+	ErrMissingTarget    = errors.New("missing target currency argument")
+	ErrValueMissing     = errors.New("missing value argument")
+	ErrInvalidArguments = errors.New("invalid number of arguments")
+
+	ErrInvalidValue     = errors.New("invalid current value")
 )
 
 type ExchangeRates struct {
@@ -22,13 +29,41 @@ type ExchangeRates struct {
 	Rates map[string]float64 `json:"rates"`
 }
 
+type ParsedArgs struct {
+	Amount string
+	Target string
+}
+
 func main() {
-	converted, err := Convert(10, "USD")
+	args := os.Args[1:]
+	if err := run(args); err != nil {
+		fmt.Fprintf(os.Stderr, "ERROR: %v\n", err)
+		os.Exit(1)
+	}
+}
+
+func run(args []string) error {
+	parsedArgs, err := parseArgs(args)
+	if errors.Is(err, ErrMissingTarget) || errors.Is(err, ErrValueMissing) || errors.Is(err, ErrInvalidArguments) {
+		fmt.Printf("usage: convert <amount_in_brl> <target_currency_code>\n")
+		return nil
+	}
+	if err != nil { return err }
+
+	var value float64
+	_, err = fmt.Sscanf(parsedArgs.Amount, "%f", &value)
 	if err != nil {
-		fmt.Println("%w", err)
+		if errors.Is(err, strconv.ErrRange) {
+			return strconv.ErrRange
+		}
+		return ErrInvalidValue
 	}
 
-	fmt.Println(converted)
+	converted, err := convert(value, parsedArgs.Target)
+	if err != nil { return err }
+
+	fmt.Printf("%.2f", converted)
+	return nil
 }
 
 func loadExchangeRates() (*ExchangeRates, error) {
@@ -45,7 +80,23 @@ func loadExchangeRates() (*ExchangeRates, error) {
 	return &data, nil
 }
 
-func Convert(amount float64, to string) (float64, error) {
+func parseArgs(args []string) (*ParsedArgs, error) {
+	switch len(args) {
+	case 0:
+		return nil, ErrValueMissing
+	case 1:
+		return nil, ErrMissingTarget
+	case 2:
+		return &ParsedArgs{
+			Amount: args[0],
+			Target: strings.ToUpper(args[1]),
+		}, nil
+	default:
+		return nil, ErrInvalidArguments
+	}
+}
+
+func convert(amount float64, to string) (float64, error) {
 	data, err := loadExchangeRates()
 	if err != nil { return 0, err }
 

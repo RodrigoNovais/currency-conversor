@@ -106,9 +106,9 @@ Use este checklist para ajudar a organizar a sua entrega
 - [x] Criar um diretório para o projeto e, dentro dele, o arquivo `main.go`
 - [x] No `main.go`, declarar o `package main` e a função `func main()`
 - [x] Adicionar a estrutura de dados `map` ou importar arquivo JSON com as taxas de conversão
-- [ ] Implementar a leitura dos argumentos passados pela linha de comando
-- [ ] Converter o argumento de valor (`string`) para um número (`float64`)
+- [x] Implementar a leitura dos argumentos passados pela linha de comando
+- [x] Converter o argumento de valor (`string`) para um número (`float64`)
 - [x] Realizar o cálculo de conversão multiplicando o valor pela taxa encontrada
-- [ ] Imprimir o resultado final no console. formatado com suas cadas decimais
-- [ ] Compilar o código, gerando um executável chamado `convert`
+- [x] Imprimir o resultado final no console. formatado com suas cadas decimais
+- [x] Compilar o código, gerando um executável chamado `convert`
 - [ ] Testar a aplicação com exemplos válidos (ex.: `./convert 10 USD`)
