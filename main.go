@@ -4,6 +4,7 @@ import (
 	"encoding/json"
 	"errors"
 	"fmt"
+	"io"
 	"os"
 	"strconv"
 	"strings"
@@ -36,16 +37,16 @@ type ParsedArgs struct {
 
 func main() {
 	args := os.Args[1:]
-	if err := run(args); err != nil {
+	if err := run(os.Stdout, args); err != nil {
 		fmt.Fprintf(os.Stderr, "ERROR: %v\n", err)
 		os.Exit(1)
 	}
 }
 
-func run(args []string) error {
+func run(w io.Writer, args []string) error {
 	parsedArgs, err := parseArgs(args)
 	if errors.Is(err, ErrMissingTarget) || errors.Is(err, ErrValueMissing) || errors.Is(err, ErrInvalidArguments) {
-		fmt.Printf("usage: convert <amount_in_brl> <target_currency_code>\n")
+		fmt.Fprintf(w, "usage: convert <amount_in_brl> <target_currency_code>\n")
 		return nil
 	}
 	if err != nil { return err }
@@ -62,7 +63,7 @@ func run(args []string) error {
 	converted, err := convert(value, parsedArgs.Target)
 	if err != nil { return err }
 
-	fmt.Printf("%.2f", converted)
+	fmt.Fprintf(w, "%.2f", converted)
 	return nil
 }
 

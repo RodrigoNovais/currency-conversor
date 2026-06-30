@@ -111,4 +111,4 @@ Use este checklist para ajudar a organizar a sua entrega
 - [x] Realizar o cálculo de conversão multiplicando o valor pela taxa encontrada
 - [x] Imprimir o resultado final no console. formatado com suas cadas decimais
 - [x] Compilar o código, gerando um executável chamado `convert`
-- [ ] Testar a aplicação com exemplos válidos (ex.: `./convert 10 USD`)
+- [x] Testar a aplicação com exemplos válidos (ex.: `./convert 10 USD`)
